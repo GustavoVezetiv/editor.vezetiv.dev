@@ -19,6 +19,10 @@ test('migração restringe códigos, ranking e RPCs administrativas', () => {
   assert.match(sql, /revoke all on function public\.get_current_actor\(\).*from public, anon/i)
 })
 
+test('ranking cita position, palavra reservada do PostgreSQL, na assinatura', () => {
+  assert.match(sql, /returns table \(display_name text, score integer, reached_score_at timestamptz, "position" bigint,/i)
+})
+
 test('score e conclusão oficiais não aceitam escrita direta do aluno', () => {
   assert.match(integritySql, /revoke insert, update on public\.attempts from authenticated/i)
   assert.match(integritySql, /revoke insert, update, delete on public\.verification_runs from authenticated/i)
