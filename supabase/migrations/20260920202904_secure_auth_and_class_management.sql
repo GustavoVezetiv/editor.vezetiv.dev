@@ -61,7 +61,7 @@ begin
 end $$;
 
 create or replace function public.get_activity_ranking(p_activity_id text)
-returns table (display_name text, score integer, reached_score_at timestamptz, position bigint, is_current_student boolean)
+returns table (display_name text, score integer, reached_score_at timestamptz, "position" bigint, is_current_student boolean)
 language sql stable security definer set search_path = '' as $$
   with me as (select private.current_student_id() student_id, private.current_student_class_id() class_id),
   scored as (
